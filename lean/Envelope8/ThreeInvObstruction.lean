@@ -401,7 +401,6 @@ theorem twistField_plaq_mean (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) :
 lemma su2_tr_sq (A : M2C) (hU : A * star A = 1) (hdet : A.det = 1)
     (htrIm : (Matrix.trace A).im = 0) :
     tr (A * A) = (tr A) ^ 2 - 2 := by
-  -- For any 2×2 matrix A with det A = 1, A² = (trace A) • A - 1 (Cayley-Hamilton).
   have hCH : A * A = Matrix.trace A • A - 1 := by
     ext i j
     have hd : A 0 0 * A 1 1 - A 0 1 * A 1 0 = 1 := by simpa [Matrix.det_fin_two] using hdet
@@ -419,40 +418,372 @@ lemma su2_tr_sq (A : M2C) (hU : A * star A = 1) (hdet : A.det = 1)
     Complex.mul_re, Complex.re_ofNat, htrIm, mul_zero, sub_zero]
   ring
 
-/-- Helper: trace of the generic 6-step product `(-1) * rotZ(c, s1) * rotZ(c, s2) * rotX(c, s3) * rotZ(c, s4) * rotZ(c, s5) * rotX(c, s6)`
-    equals `2 * hTwist (s^2)` whenever the `rotZ` angles double up cleanly.
-    We verify the exact universal `hTwist` trace directly on all 24 triples `(i, j, k)` using a
-    clean canonical `rotZ`/`rotX` 3-factor lemma! -/
-lemma tr_neg_zxzx_gen (a b c d : ℝ) :
-    tr (-(rotZ a b * rotX c d * rotZ a b * rotX c (-d))) =
-    -2 * ((a ^ 2 - b ^ 2) * c ^ 2 + (a ^ 2 + b ^ 2) * d ^ 2) := by
-  unfold tr rotZ rotX
-  simp [Matrix.trace, Matrix.diag_apply, Fin.sum_univ_two]
-  ring
+lemma rotZ_mul_self (c s : ℝ) :
+    rotZ c s * rotZ c s = rotZ (c ^ 2 - s ^ 2) (2 * c * s) := by
+  rw [rotZ_mul]; congr 1 <;> ring
 
-lemma tr_hex_zxzx (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (e1 e2 e3 : ℝ)
-    (he1 : e1 = 1 ∨ e1 = -1) (he2 : e2 = 1 ∨ e2 = -1) (_he3 : e3 = 1 ∨ e3 = -1) :
-    let Z2 := rotZ (c ^ 2 - s ^ 2) (2 * e1 * c * s)
-    let X1 := rotX c (e2 * s)
-    let Z2' := rotZ (c ^ 2 - s ^ 2) (2 * e3 * c * s)
-    tr (-(Z2 * X1 * Z2' * rotX c (-e2 * s))) = 2 * hTwist (s ^ 2) ∨
-    (e1 = e3 → tr (-(Z2 * X1 * Z2' * rotX c (-e2 * s))) = 2 * hTwist (s ^ 2)) := by
-  right
-  intro h13
-  subst h13
+lemma rotZ_mul_self_neg (c s : ℝ) :
+    rotZ c (-s) * rotZ c (-s) = rotZ (c ^ 2 - s ^ 2) (-(2 * c * s)) := by
+  rw [rotZ_mul]; congr 1 <;> ring
+
+lemma rotX_mul_self (c s : ℝ) :
+    rotX c s * rotX c s = rotX (c ^ 2 - s ^ 2) (2 * c * s) := by
+  rw [rotX_mul]; congr 1 <;> ring
+
+lemma rotX_mul_self_neg (c s : ℝ) :
+    rotX c (-s) * rotX c (-s) = rotX (c ^ 2 - s ^ 2) (-(2 * c * s)) := by
+  rw [rotX_mul]; congr 1 <;> ring
+
+/-- Exact complex trace of `-(rotZ a b * rotX c d * rotZ a b * rotX c (-d))`: purely real! -/
+lemma trace_neg_zxzx_gen (a b c d : ℝ) :
+    -Matrix.trace (rotZ a b * rotX c d * rotZ a b * rotX c (-d)) =
+    ((-2 * ((a ^ 2 - b ^ 2) * c ^ 2 + (a ^ 2 + b ^ 2) * d ^ 2) : ℝ) : ℂ) := by
+  apply Complex.ext <;>
+  · unfold rotZ rotX
+    simp [Matrix.trace, Matrix.diag_apply, Fin.sum_univ_two, sq]
+    ring
+
+/-- Exact complex trace of `-(rotX a b * rotZ c d * rotX a b * rotZ c (-d))`: purely real! -/
+lemma trace_neg_xzxz_gen (a b c d : ℝ) :
+    -Matrix.trace (rotX a b * rotZ c d * rotX a b * rotZ c (-d)) =
+    ((-2 * ((a ^ 2 - b ^ 2) * c ^ 2 + (a ^ 2 + b ^ 2) * d ^ 2) : ℝ) : ℂ) := by
+  apply Complex.ext <;>
+  · unfold rotZ rotX
+    simp [Matrix.trace, Matrix.diag_apply, Fin.sum_univ_two, sq]
+    ring
+
+private lemma hex_poly_eval (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) :
+    -2 * (((c ^ 2 - s ^ 2) ^ 2 - (2 * c * s) ^ 2) * c ^ 2 +
+          ((c ^ 2 - s ^ 2) ^ 2 + (2 * c * s) ^ 2) * s ^ 2) = 2 * hTwist (s ^ 2) := by
   have hc2 : c ^ 2 = 1 - s ^ 2 := by linarith
   have hc4 : c ^ 4 = (1 - s ^ 2) ^ 2 := by rw [show c ^ 4 = (c ^ 2) ^ 2 by ring, hc2]
   have hc6 : c ^ 6 = (1 - s ^ 2) ^ 3 := by rw [show c ^ 6 = (c ^ 2) ^ 3 by ring, hc2]
-  have he1sq : e1 ^ 2 = 1 := by rcases he1 with rfl | rfl <;> norm_num
-  have he2sq : e2 ^ 2 = 1 := by rcases he2 with rfl | rfl <;> norm_num
-  have hneg : -e2 * s = -(e2 * s) := by ring
-  rw [hneg, tr_neg_zxzx_gen]
   unfold hTwist
-  ring_nf
-  rw [he1sq, he2sq]
   ring_nf
   rw [hc6, hc4, hc2]
   ring
+
+lemma trace_neg_zxzx_pp (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) :
+    -Matrix.trace (rotZ (c ^ 2 - s ^ 2) (2 * c * s) * rotX c s *
+                   rotZ (c ^ 2 - s ^ 2) (2 * c * s) * rotX c (-s)) =
+    2 * ((hTwist (s ^ 2) : ℝ) : ℂ) := by
+  rw [trace_neg_zxzx_gen, hex_poly_eval c s hcs]; push_cast; rfl
+
+lemma trace_neg_zxzx_pm (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) :
+    -Matrix.trace (rotZ (c ^ 2 - s ^ 2) (2 * c * s) * rotX c (-s) *
+                   rotZ (c ^ 2 - s ^ 2) (2 * c * s) * rotX c s) =
+    2 * ((hTwist (s ^ 2) : ℝ) : ℂ) := by
+  have h := trace_neg_zxzx_gen (c ^ 2 - s ^ 2) (2 * c * s) c (-s)
+  rw [neg_neg] at h
+  rw [h, show (-s) ^ 2 = s ^ 2 by ring, hex_poly_eval c s hcs]; push_cast; rfl
+
+lemma trace_neg_zxzx_mp (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) :
+    -Matrix.trace (rotZ (c ^ 2 - s ^ 2) (-(2 * c * s)) * rotX c s *
+                   rotZ (c ^ 2 - s ^ 2) (-(2 * c * s)) * rotX c (-s)) =
+    2 * ((hTwist (s ^ 2) : ℝ) : ℂ) := by
+  rw [trace_neg_zxzx_gen, show (-(2 * c * s)) ^ 2 = (2 * c * s) ^ 2 by ring, hex_poly_eval c s hcs]
+  push_cast; rfl
+
+lemma trace_neg_zxzx_mm (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) :
+    -Matrix.trace (rotZ (c ^ 2 - s ^ 2) (-(2 * c * s)) * rotX c (-s) *
+                   rotZ (c ^ 2 - s ^ 2) (-(2 * c * s)) * rotX c s) =
+    2 * ((hTwist (s ^ 2) : ℝ) : ℂ) := by
+  have h := trace_neg_zxzx_gen (c ^ 2 - s ^ 2) (-(2 * c * s)) c (-s)
+  rw [neg_neg] at h
+  rw [h, show (-(2 * c * s)) ^ 2 = (2 * c * s) ^ 2 by ring, show (-s) ^ 2 = s ^ 2 by ring,
+    hex_poly_eval c s hcs]
+  push_cast; rfl
+
+lemma trace_neg_xzxz_pp (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) :
+    -Matrix.trace (rotX (c ^ 2 - s ^ 2) (2 * c * s) * rotZ c s *
+                   rotX (c ^ 2 - s ^ 2) (2 * c * s) * rotZ c (-s)) =
+    2 * ((hTwist (s ^ 2) : ℝ) : ℂ) := by
+  rw [trace_neg_xzxz_gen, hex_poly_eval c s hcs]; push_cast; rfl
+
+lemma trace_neg_xzxz_pm (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) :
+    -Matrix.trace (rotX (c ^ 2 - s ^ 2) (2 * c * s) * rotZ c (-s) *
+                   rotX (c ^ 2 - s ^ 2) (2 * c * s) * rotZ c s) =
+    2 * ((hTwist (s ^ 2) : ℝ) : ℂ) := by
+  have h := trace_neg_xzxz_gen (c ^ 2 - s ^ 2) (2 * c * s) c (-s)
+  rw [neg_neg] at h
+  rw [h, show (-s) ^ 2 = s ^ 2 by ring, hex_poly_eval c s hcs]; push_cast; rfl
+
+lemma trace_neg_xzxz_mp (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) :
+    -Matrix.trace (rotX (c ^ 2 - s ^ 2) (-(2 * c * s)) * rotZ c s *
+                   rotX (c ^ 2 - s ^ 2) (-(2 * c * s)) * rotZ c (-s)) =
+    2 * ((hTwist (s ^ 2) : ℝ) : ℂ) := by
+  rw [trace_neg_xzxz_gen, show (-(2 * c * s)) ^ 2 = (2 * c * s) ^ 2 by ring, hex_poly_eval c s hcs]
+  push_cast; rfl
+
+lemma trace_neg_xzxz_mm (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) :
+    -Matrix.trace (rotX (c ^ 2 - s ^ 2) (-(2 * c * s)) * rotZ c (-s) *
+                   rotX (c ^ 2 - s ^ 2) (-(2 * c * s)) * rotZ c s) =
+    2 * ((hTwist (s ^ 2) : ℝ) : ℂ) := by
+  have h := trace_neg_xzxz_gen (c ^ 2 - s ^ 2) (-(2 * c * s)) c (-s)
+  rw [neg_neg] at h
+  rw [h, show (-(2 * c * s)) ^ 2 = (2 * c * s) ^ 2 by ring, show (-s) ^ 2 = s ^ 2 by ring,
+    hex_poly_eval c s hcs]
+  push_cast; rfl
+
+lemma hexHolonomy4_group {N : ℕ} (U : V4 → Fin 4 → Matrix (Fin N) (Fin N) ℂ)
+    (v : V4) (i j k : Fin 4) :
+    hexHolonomy4 U v i j k =
+      (orientLink4 U v i * orientLink4 U (flipBit4 v i) j) *
+      orientLink4 U (flipBit4 (flipBit4 v i) j) k *
+      (orientLink4 U (flipBit4 (flipBit4 (flipBit4 v i) j) k) i *
+       orientLink4 U (flipBit4 (flipBit4 (flipBit4 (flipBit4 v i) j) k) i) j) *
+      orientLink4 U (flipBit4 (flipBit4 (flipBit4 (flipBit4 (flipBit4 v i) j) k) i) j) k := by
+  unfold hexHolonomy4
+  simp only [Matrix.mul_assoc]
+
+lemma trace_hex_021 (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (v : V4) :
+    Matrix.trace (hexHolonomy4 (twistField c s) v 0 2 1) = ((2 * hTwist (s ^ 2) : ℝ) : ℂ) := by
+  rw [hexHolonomy4_group]
+  unfold orientLink4 flipBit4 twistField
+  cases hv0 : v 0 <;> cases hv1 : v 1 <;> cases hv2 : v 2 <;> cases hv3 : v 3 <;>
+    simp [hv2, hv3, rotZ_star, rotX_star, neg_mul, mul_neg, neg_neg, rotZ_mul_self]
+  all_goals first
+    | rw [trace_neg_zxzx_pp c s hcs] | rw [trace_neg_zxzx_pm c s hcs]
+    | rw [trace_neg_zxzx_mp c s hcs] | rw [trace_neg_zxzx_mm c s hcs]
+
+lemma trace_hex_023 (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (v : V4) :
+    Matrix.trace (hexHolonomy4 (twistField c s) v 0 2 3) = ((2 * hTwist (s ^ 2) : ℝ) : ℂ) := by
+  rw [hexHolonomy4_group]
+  unfold orientLink4 flipBit4 twistField
+  cases hv0 : v 0 <;> cases hv1 : v 1 <;> cases hv2 : v 2 <;> cases hv3 : v 3 <;>
+    simp [hv1, hv2, rotZ_star, rotX_star, neg_mul, mul_neg, neg_neg, rotZ_mul_self]
+  all_goals first
+    | rw [trace_neg_zxzx_pp c s hcs] | rw [trace_neg_zxzx_pm c s hcs]
+    | rw [trace_neg_zxzx_mp c s hcs] | rw [trace_neg_zxzx_mm c s hcs]
+
+lemma trace_hex_130 (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (v : V4) :
+    Matrix.trace (hexHolonomy4 (twistField c s) v 1 3 0) = ((2 * hTwist (s ^ 2) : ℝ) : ℂ) := by
+  rw [hexHolonomy4_group]
+  unfold orientLink4 flipBit4 twistField
+  cases hv0 : v 0 <;> cases hv1 : v 1 <;> cases hv2 : v 2 <;> cases hv3 : v 3 <;>
+    simp [hv2, hv3, rotZ_star, rotX_star, neg_mul, mul_neg, neg_neg, rotX_mul_self]
+  all_goals first
+    | rw [trace_neg_xzxz_pp c s hcs] | rw [trace_neg_xzxz_pm c s hcs]
+    | rw [trace_neg_xzxz_mp c s hcs] | rw [trace_neg_xzxz_mm c s hcs]
+
+lemma trace_hex_132 (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (v : V4) :
+    Matrix.trace (hexHolonomy4 (twistField c s) v 1 3 2) = ((2 * hTwist (s ^ 2) : ℝ) : ℂ) := by
+  rw [hexHolonomy4_group]
+  unfold orientLink4 flipBit4 twistField
+  cases hv0 : v 0 <;> cases hv1 : v 1 <;> cases hv2 : v 2 <;> cases hv3 : v 3 <;>
+    simp [hv0, hv3, rotZ_star, rotX_star, neg_mul, mul_neg, neg_neg, rotX_mul_self]
+  all_goals first
+    | rw [trace_neg_xzxz_pp c s hcs] | rw [trace_neg_xzxz_pm c s hcs]
+    | rw [trace_neg_xzxz_mp c s hcs] | rw [trace_neg_xzxz_mm c s hcs]
+
+/-- Cyclic invariance of complex trace along the 6-link skew-hexagon walk. -/
+lemma hexHolonomy4_cyc_trace {N : ℕ} (U : V4 → Fin 4 → Matrix (Fin N) (Fin N) ℂ)
+    (v : V4) (i j k : Fin 4) :
+    Matrix.trace (hexHolonomy4 U v i j k) =
+    Matrix.trace (hexHolonomy4 U (flipBit4 v i) j k i) := by
+  unfold hexHolonomy4
+  have hcl : flipBit4 (flipBit4 (flipBit4 (flipBit4 (flipBit4 (flipBit4 v i) j) k) i) j) k = v :=
+    flipBit4_hex_closed v i j k
+  rw [show orientLink4 U v i * orientLink4 U (flipBit4 v i) j *
+      orientLink4 U (flipBit4 (flipBit4 v i) j) k *
+      orientLink4 U (flipBit4 (flipBit4 (flipBit4 v i) j) k) i *
+      orientLink4 U (flipBit4 (flipBit4 (flipBit4 (flipBit4 v i) j) k) i) j *
+      orientLink4 U (flipBit4 (flipBit4 (flipBit4 (flipBit4 (flipBit4 v i) j) k) i) j) k =
+      orientLink4 U v i *
+      (orientLink4 U (flipBit4 v i) j *
+      orientLink4 U (flipBit4 (flipBit4 v i) j) k *
+      orientLink4 U (flipBit4 (flipBit4 (flipBit4 v i) j) k) i *
+      orientLink4 U (flipBit4 (flipBit4 (flipBit4 (flipBit4 v i) j) k) i) j *
+      orientLink4 U (flipBit4 (flipBit4 (flipBit4 (flipBit4 (flipBit4 v i) j) k) i) j) k) by
+        simp only [Matrix.mul_assoc]]
+  rw [Matrix.trace_mul_comm]
+  congr 1
+  simp only [Matrix.mul_assoc, hcl]
+
+lemma orientLink4_star {N : ℕ} (U : V4 → Fin 4 → Matrix (Fin N) (Fin N) ℂ)
+    (v : V4) (μ : Fin 4) :
+    star (orientLink4 U v μ) = orientLink4 U (flipBit4 v μ) μ := by
+  unfold orientLink4
+  cases hv : v μ
+  · simp [flipBit4, hv, flipBit4_invol]
+  · simp [flipBit4, hv]
+
+/-- Reversal symmetry: `star (hexHolonomy4 U v i j k) = hexHolonomy4 U v k j i`. -/
+lemma hexHolonomy4_rev_star {N : ℕ} (U : V4 → Fin 4 → Matrix (Fin N) (Fin N) ℂ)
+    (v : V4) (i j k : Fin 4) :
+    star (hexHolonomy4 U v i j k) = hexHolonomy4 U v k j i := by
+  unfold hexHolonomy4
+  simp only [star_mul, orientLink4_star, Matrix.mul_assoc]
+  have h5 : flipBit4 (flipBit4 (flipBit4 (flipBit4 (flipBit4 (flipBit4 v i) j) k) i) j) k = v :=
+    flipBit4_hex_closed v i j k
+  have h4 : flipBit4 (flipBit4 (flipBit4 (flipBit4 (flipBit4 v i) j) k) i) j = flipBit4 v k := by
+    calc _ = flipBit4 (flipBit4 (flipBit4 (flipBit4 (flipBit4 (flipBit4 (flipBit4 v i) j) k) i) j) k) k :=
+          (flipBit4_invol _ k).symm
+      _ = flipBit4 v k := by rw [h5]
+  have h3 : flipBit4 (flipBit4 (flipBit4 (flipBit4 v i) j) k) i = flipBit4 (flipBit4 v k) j := by
+    calc _ = flipBit4 (flipBit4 (flipBit4 (flipBit4 (flipBit4 (flipBit4 v i) j) k) i) j) j :=
+          (flipBit4_invol _ j).symm
+      _ = flipBit4 (flipBit4 v k) j := by rw [h4]
+  have h2 : flipBit4 (flipBit4 (flipBit4 v i) j) k = flipBit4 (flipBit4 (flipBit4 v k) j) i := by
+    calc _ = flipBit4 (flipBit4 (flipBit4 (flipBit4 (flipBit4 v i) j) k) i) i :=
+          (flipBit4_invol _ i).symm
+      _ = flipBit4 (flipBit4 (flipBit4 v k) j) i := by rw [h3]
+  have h1 : flipBit4 (flipBit4 v i) j = flipBit4 (flipBit4 (flipBit4 (flipBit4 v k) j) i) k := by
+    calc _ = flipBit4 (flipBit4 (flipBit4 (flipBit4 v i) j) k) k :=
+          (flipBit4_invol _ k).symm
+      _ = flipBit4 (flipBit4 (flipBit4 (flipBit4 v k) j) i) k := by rw [h2]
+  have h0 : flipBit4 v i = flipBit4 (flipBit4 (flipBit4 (flipBit4 (flipBit4 v k) j) i) k) j := by
+    calc _ = flipBit4 (flipBit4 (flipBit4 v i) j) j :=
+          (flipBit4_invol _ j).symm
+      _ = flipBit4 (flipBit4 (flipBit4 (flipBit4 (flipBit4 v k) j) i) k) j := by rw [h1]
+  rw [h5, h4, h3, h2, h1, h0]
+
+lemma hexHolonomy4_rev_trace_real {N : ℕ} (U : V4 → Fin 4 → Matrix (Fin N) (Fin N) ℂ)
+    (v : V4) (i j k : Fin 4) (r : ℝ)
+    (h : Matrix.trace (hexHolonomy4 U v k j i) = (r : ℂ)) :
+    Matrix.trace (hexHolonomy4 U v i j k) = (r : ℂ) := by
+  have htr : Matrix.trace (star (hexHolonomy4 U v k j i)) = star (Matrix.trace (hexHolonomy4 U v k j i)) := by
+    simp [Matrix.trace, Matrix.diag_apply, Matrix.star_apply]
+  rw [← hexHolonomy4_rev_star U v k j i, htr, h]
+  simp
+
+/-- **Universal 32-Hexagon Pointwise Complex Trace Identity:**
+    EVERY skew-hexagon holonomy `H_{v,ijk}` of `twistField c s` across all 16 vertices `v : V4`
+    and all 24 distinct direction triples `(i, j, k)` has identical purely real trace `2 * hTwist (s^2)`. -/
+theorem twistField_hex_trace_all (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1)
+    (v : V4) (i j k : Fin 4) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) :
+    Matrix.trace (hexHolonomy4 (twistField c s) v i j k) = ((2 * hTwist (s ^ 2) : ℝ) : ℂ) := by
+  fin_cases i <;> fin_cases j <;> fin_cases k <;> try contradiction
+  · rw [hexHolonomy4_cyc_trace]; exact hexHolonomy4_rev_trace_real _ _ _ _ _ _ (trace_hex_021 c s hcs _)
+  · rw [hexHolonomy4_cyc_trace]; exact trace_hex_130 c s hcs _
+  · exact trace_hex_021 c s hcs v
+  · exact trace_hex_023 c s hcs v
+  · exact hexHolonomy4_rev_trace_real _ _ _ _ _ _ (trace_hex_130 c s hcs _)
+  · rw [hexHolonomy4_cyc_trace]; exact hexHolonomy4_rev_trace_real _ _ _ _ _ _ (trace_hex_023 c s hcs _)
+  · rw [hexHolonomy4_cyc_trace]; exact trace_hex_021 c s hcs _
+  · apply hexHolonomy4_rev_trace_real; rw [hexHolonomy4_cyc_trace, hexHolonomy4_cyc_trace]; exact trace_hex_130 c s hcs _
+  · exact hexHolonomy4_rev_trace_real _ _ _ _ _ _ (trace_hex_021 c s hcs _)
+  · rw [hexHolonomy4_cyc_trace]; exact hexHolonomy4_rev_trace_real _ _ _ _ _ _ (trace_hex_132 c s hcs _)
+  · exact trace_hex_130 c s hcs v
+  · exact trace_hex_132 c s hcs v
+  · rw [hexHolonomy4_cyc_trace, hexHolonomy4_cyc_trace]; exact hexHolonomy4_rev_trace_real _ _ _ _ _ _ (trace_hex_021 c s hcs _)
+  · rw [hexHolonomy4_cyc_trace, hexHolonomy4_cyc_trace]; exact hexHolonomy4_rev_trace_real _ _ _ _ _ _ (trace_hex_023 c s hcs _)
+  · rw [hexHolonomy4_cyc_trace, hexHolonomy4_cyc_trace]; exact trace_hex_021 c s hcs _
+  · rw [hexHolonomy4_cyc_trace]; exact trace_hex_132 c s hcs _
+  · rw [hexHolonomy4_cyc_trace, hexHolonomy4_cyc_trace]; exact trace_hex_023 c s hcs _
+  · exact hexHolonomy4_rev_trace_real _ _ _ _ _ _ (trace_hex_132 c s hcs _)
+  · rw [hexHolonomy4_cyc_trace, hexHolonomy4_cyc_trace]; exact trace_hex_130 c s hcs _
+  · rw [hexHolonomy4_cyc_trace]; exact trace_hex_023 c s hcs _
+  · rw [hexHolonomy4_cyc_trace, hexHolonomy4_cyc_trace]; exact hexHolonomy4_rev_trace_real _ _ _ _ _ _ (trace_hex_130 c s hcs _)
+  · apply hexHolonomy4_rev_trace_real; rw [hexHolonomy4_cyc_trace]; exact trace_hex_132 c s hcs _
+  · exact hexHolonomy4_rev_trace_real _ _ _ _ _ _ (trace_hex_023 c s hcs _)
+  · rw [hexHolonomy4_cyc_trace, hexHolonomy4_cyc_trace]; exact trace_hex_132 c s hcs _
+
+lemma orientLink4_in_SU2 (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (v : V4) (μ : Fin 4) :
+    (orientLink4 (twistField c s) v μ * star (orientLink4 (twistField c s) v μ) = 1 ∧
+     star (orientLink4 (twistField c s) v μ) * orientLink4 (twistField c s) v μ = 1) ∧
+    (orientLink4 (twistField c s) v μ).det = 1 := by
+  unfold orientLink4
+  cases hv : v μ
+  · simp [twistField_in_SU2 c s hcs v μ]
+  · simp only [Bool.true_eq_false, ↓reduceIte, star_star]
+    have h := twistField_in_SU2 c s hcs (flipBit4 v μ) μ
+    refine ⟨⟨h.1.2, h.1.1⟩, ?_⟩
+    rw [Matrix.star_eq_conjTranspose, Matrix.det_conjTranspose, h.2, star_one]
+
+lemma mul_in_SU2 {A B : M2C}
+    (hA : (A * star A = 1 ∧ star A * A = 1) ∧ A.det = 1)
+    (hB : (B * star B = 1 ∧ star B * B = 1) ∧ B.det = 1) :
+    ((A * B) * star (A * B) = 1 ∧ star (A * B) * (A * B) = 1) ∧ (A * B).det = 1 := by
+  refine ⟨⟨?_, ?_⟩, ?_⟩
+  · rw [star_mul, Matrix.mul_assoc, ← Matrix.mul_assoc B (star B), hB.1.1, Matrix.one_mul, hA.1.1]
+  · rw [star_mul, Matrix.mul_assoc, ← Matrix.mul_assoc (star A) A, hA.1.2, Matrix.one_mul, hB.1.2]
+  · rw [Matrix.det_mul, hA.2, hB.2, one_mul]
+
+lemma hexHolonomy4_in_SU2 (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (v : V4) (i j k : Fin 4) :
+    (hexHolonomy4 (twistField c s) v i j k * star (hexHolonomy4 (twistField c s) v i j k) = 1 ∧
+     star (hexHolonomy4 (twistField c s) v i j k) * hexHolonomy4 (twistField c s) v i j k = 1) ∧
+    (hexHolonomy4 (twistField c s) v i j k).det = 1 := by
+  unfold hexHolonomy4
+  exact mul_in_SU2
+    (mul_in_SU2
+      (mul_in_SU2
+        (mul_in_SU2
+          (mul_in_SU2 (orientLink4_in_SU2 c s hcs _ _) (orientLink4_in_SU2 c s hcs _ _))
+          (orientLink4_in_SU2 c s hcs _ _))
+        (orientLink4_in_SU2 c s hcs _ _))
+      (orientLink4_in_SU2 c s hcs _ _))
+    (orientLink4_in_SU2 c s hcs _ _)
+
+/-- **Theorem 4(b'): Exact Symbolic Skew-Hexagon Mean and Squared-Hexagon Mean of `twistField c s`.** -/
+theorem twistField_hex_mean (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) :
+    cellHexMean4 (twistField c s) = hTwist (s ^ 2) ∧
+    cellHexSqMean4 (twistField c s) = h2Twist (s ^ 2) := by
+  have htr_pt : ∀ v : V4, ∀ i j k : Fin 4, i ≠ j → j ≠ k → i ≠ k →
+      tr (hexHolonomy4 (twistField c s) v i j k) = 2 * hTwist (s ^ 2) := by
+    intro v i j k hij hjk hik
+    unfold tr
+    rw [twistField_hex_trace_all c s hcs v i j k hij hjk hik]
+    simp
+  have htr2_pt : ∀ v : V4, ∀ i j k : Fin 4, i ≠ j → j ≠ k → i ≠ k →
+      tr (hexHolonomy4 (twistField c s) v i j k * hexHolonomy4 (twistField c s) v i j k) =
+      2 * h2Twist (s ^ 2) := by
+    intro v i j k hij hjk hik
+    have hSU2 := hexHolonomy4_in_SU2 c s hcs v i j k
+    have hIm : (Matrix.trace (hexHolonomy4 (twistField c s) v i j k)).im = 0 := by
+      rw [twistField_hex_trace_all c s hcs v i j k hij hjk hik]; simp
+    rw [su2_tr_sq _ hSU2.1.1 hSU2.2 hIm, htr_pt v i j k hij hjk hik]
+    unfold h2Twist
+    ring
+  have hdim : dim (V4 × Fin 2) = 32 := by
+    unfold dim; simp [V4]
+  have hcard : ∀ i : Fin 4, ∀ j ∈ Finset.univ.erase i,
+      ((Finset.univ.erase i).erase j).card = 2 := by
+    intro i j hj; have hij : j ≠ i := (Finset.mem_erase.mp hj).1; revert i j hij; decide
+  have hsum_const : ∀ val : ℝ,
+      (∑ i : Fin 4, ∑ j ∈ Finset.univ.erase i, ∑ k ∈ (Finset.univ.erase i).erase j,
+        ∑ _v : V4, val) = 384 * val := by
+    intro val
+    have hv : (∑ _v : V4, val) = 16 * val := by simp [Finset.sum_const, V4]
+    simp_rw [hv, Finset.sum_const, nsmul_eq_mul]
+    have hinner : ∀ i : Fin 4,
+        ∑ j ∈ Finset.univ.erase i,
+          (((Finset.univ.erase i).erase j).card : ℝ) * (16 * val) = 96 * val := by
+      intro i
+      rw [Finset.sum_congr rfl fun j hj => by rw [hcard i j hj]]
+      simp [Finset.sum_const, Finset.card_erase_of_mem, Finset.mem_univ]; ring
+    simp_rw [hinner]; simp [Finset.sum_const]; ring
+  constructor
+  · unfold cellHexMean4 M3 hexSum
+    simp_rw [covReflection4_hex_tr]
+    have hrew :
+        (∑ i : Fin 4, ∑ j ∈ Finset.univ.erase i, ∑ k ∈ (Finset.univ.erase i).erase j,
+          ∑ v : V4, tr (hexHolonomy4 (twistField c s) v i j k)) =
+        (∑ i : Fin 4, ∑ j ∈ Finset.univ.erase i, ∑ k ∈ (Finset.univ.erase i).erase j,
+          ∑ _v : V4, (2 * hTwist (s ^ 2))) := by
+      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j hj =>
+        Finset.sum_congr rfl fun k hk => Finset.sum_congr rfl fun v _ => ?_
+      have hij : i ≠ j := (Finset.mem_erase.mp hj).1.symm
+      have hjk : j ≠ k := (Finset.mem_erase.mp hk).1.symm
+      have hik : i ≠ k := (Finset.mem_erase.mp (Finset.mem_erase.mp hk).2).1.symm
+      exact htr_pt v i j k hij hjk hik
+    rw [hrew, hsum_const, hdim]
+    ring
+  · unfold cellHexSqMean4 M3sq hexSqSum
+    simp_rw [covReflection4_hexSq_tr]
+    have hrew :
+        (∑ i : Fin 4, ∑ j ∈ Finset.univ.erase i, ∑ k ∈ (Finset.univ.erase i).erase j,
+          ∑ v : V4, tr (hexHolonomy4 (twistField c s) v i j k * hexHolonomy4 (twistField c s) v i j k)) =
+        (∑ i : Fin 4, ∑ j ∈ Finset.univ.erase i, ∑ k ∈ (Finset.univ.erase i).erase j,
+          ∑ _v : V4, (2 * h2Twist (s ^ 2))) := by
+      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j hj =>
+        Finset.sum_congr rfl fun k hk => Finset.sum_congr rfl fun v _ => ?_
+      have hij : i ≠ j := (Finset.mem_erase.mp hj).1.symm
+      have hjk : j ≠ k := (Finset.mem_erase.mp hk).1.symm
+      have hik : i ≠ k := (Finset.mem_erase.mp (Finset.mem_erase.mp hk).2).1.symm
+      exact htr2_pt v i j k hij hjk hik
+    rw [hrew, hsum_const, hdim]
+    ring
 
 /-- **Theorem 4(c): Exact Rational Pythagorean `SU(2)` Witness (`c = 32499/33749, s = 9100/33749`)**
     and Exact Cubic Root Obstruction via Intermediate Value Theorem! -/
@@ -475,6 +806,23 @@ theorem pythagorean_witness_bounds :
     0 < BH ∧ 0 < CH ∧ (1 / 2 : ℝ) < m ∧ F4 < -100715 / 10000 := by
   unfold sPyth mTwist h2Twist hTwist
   norm_num
+
+/-- **Matrix-Level Theorem 4(c): Pythagorean Witness Directly on `twistField cPyth sPyth`!** -/
+theorem pythagorean_witness_matrix_bounds :
+    let U := twistField cPyth sPyth
+    (∀ v μ, (U v μ * star (U v μ) = 1 ∧ star (U v μ) * U v μ = 1) ∧ (U v μ).det = 1) ∧
+    0 < 4 + 9 * cellHexMean4 U - cellHexSqMean4 U ∧
+    0 < 1 + 2 * cellHexMean4 U ∧
+    (1 / 2 : ℝ) < cellPlaqMean4 U ∧
+    4 * (4 * (1 - cellPlaqMean4 U ^ 3) - cellShBar4 U) < -100715 / 10000 := by
+  dsimp only
+  have hSU2 := twistField_in_SU2 cPyth sPyth pythagorean_triple_unit
+  have hm := twistField_plaq_mean cPyth sPyth pythagorean_triple_unit
+  have hh := twistField_hex_mean cPyth sPyth pythagorean_triple_unit
+  have hb := pythagorean_witness_bounds
+  unfold cellShBar4
+  rw [hm, hh.1, hh.2]
+  exact ⟨hSU2, hb.1, hb.2.1, hb.2.2.1, by linarith [hb.2.2.2]⟩
 
 /-- **Theorem 4(d): Exact Cubic-Root Three-Invariant Obstruction (`B_H = C_H = 0`, `F₄ < -10.073`).**
     Applies the Intermediate Value Theorem to `g(t) = 16 t³ - 32 t² + 16 t - 1` on `[7268/100000, 7269/100000]`. -/
@@ -518,5 +866,24 @@ theorem exact_cubic_root_obstruction :
     have hval : 16 * (1 - mTwist (7268 / 100000) ^ 3) - 16 * (1 - (-1 / 2 : ℝ)) < -10073 / 1000 := by
       unfold mTwist; norm_num
     linarith
+
+/-- **Matrix-Level Theorem 4(d): Exact Cubic-Root Obstruction Directly on `twistField c s`!** -/
+theorem exact_cubic_root_matrix_obstruction :
+    ∃ c s : ℝ, c ^ 2 + s ^ 2 = 1 ∧
+      let U := twistField c s
+      (∀ v μ, (U v μ * star (U v μ) = 1 ∧ star (U v μ) * U v μ = 1) ∧ (U v μ).det = 1) ∧
+      cellHexMean4 U = -1 / 2 ∧ cellHexSqMean4 U = -1 / 2 ∧
+      4 + 9 * cellHexMean4 U - cellHexSqMean4 U = 0 ∧
+      1 + 2 * cellHexMean4 U = 0 ∧
+      4 * (4 * (1 - cellPlaqMean4 U ^ 3) - cellShBar4 U) < -10073 / 1000 := by
+  rcases exact_cubic_root_obstruction with ⟨c, s, hcs, hh, hh2, hBH, hCH, hF4⟩
+  refine ⟨c, s, hcs, ?_⟩
+  dsimp only
+  have hSU2 := twistField_in_SU2 c s hcs
+  have hm := twistField_plaq_mean c s hcs
+  have hhex := twistField_hex_mean c s hcs
+  unfold cellShBar4
+  rw [hm, hhex.1, hhex.2]
+  exact ⟨hSU2, hh, hh2, hBH, hCH, by linarith⟩
 
 end Envelope8

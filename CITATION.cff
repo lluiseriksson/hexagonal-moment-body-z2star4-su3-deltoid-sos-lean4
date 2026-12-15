@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "The Exact Hexagonal Joint Moment Body of Four Self-Adjoint Unitary Involutions, the SU(3) Spectral-Deltoid Four-Square Identity, and Shattering the Two-Invariant 4D Lattice SU(3) Floor Barrier"
+title: "The Exact Hexagonal Joint Moment Body of Four Self-Adjoint Unitary Involutions, the SU(3) Spectral-Deltoid Identity, and Breaking the Two-Invariant 4D Lattice SU(3) Floor Barrier"
 message: "If you use this verification package or its exact NC-SOS certificates, please cite it as below."
 type: software
 authors:
@@ -9,4 +9,4 @@ authors:
 repository-code: "https://github.com/lluiseriksson/hexagonal-moment-body-z2star4-su3-deltoid-sos-lean4"
 license: MIT
 date-released: "2026-12-15"
-version: "1.0.0"
+version: "1.0.1"

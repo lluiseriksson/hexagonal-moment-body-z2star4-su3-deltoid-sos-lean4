@@ -683,7 +683,7 @@ def main() -> int:
     print(f"THEOREM_1_PASS: edge3={t1['n_edge3_squares']} sq, edge2={t1['n_edge2_squares']} sq, 6/6 vertices, two_inv_SU3={t1['two_inv_exact_su3_floor']}")
     print(f"THEOREM_2_PASS: 4-square SU(3) deltoid identity exact, BH(U128)={t2['BH_u128']}")
     print(f"THEOREM_3_PASS: {t3['n_squares']} sq, m*={t3['m_star']}, F4>={t3['f4_floor']} (> -10.10), sep={t3['separation']} (> +6.49)")
-    print(f"THEOREM_4_PASS: 32-edge SU(2) Q[i] witness BH>0, CH>0, F4 < -10.0715 (exact root < -10.072)")
+    print(f"THEOREM_4_PASS: 32-edge SU(2) Q[i] witness BH>0, CH>0, F4 < -10.0715 (exact root < -10.073)")
     print("ALL_PASS")
     return 0
 

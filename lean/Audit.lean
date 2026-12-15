@@ -3,7 +3,7 @@ import Envelope8
 /-!
 # Full Axiom Audit for `Envelope8` (M4 Paper #8)
 
-Every main theorem across all six modules MUST depend ONLY on standard Lean 4 axioms
+Every main theorem across all seven modules MUST depend ONLY on standard Lean 4 axioms
 `[propext, Classical.choice, Quot.sound]` (ZERO `sorryAx`, ZERO `Lean.ofReduceBool` / `native_decide`).
 -/
 
@@ -33,18 +33,28 @@ Every main theorem across all six modules MUST depend ONLY on standard Lean 4 ax
 #print axioms Envelope8.su3_deltoid_eq_iff
 #print axioms Envelope8.su3_deltoid_angles_nonneg
 #print axioms Envelope8.su3_trace_lb_angles
+#print axioms Envelope8.su3_matrix_eigen_angles
+#print axioms Envelope8.su3_matrix_deltoid_nonneg
+#print axioms Envelope8.su3_matrix_trace_lb
 #print axioms Envelope8.u128_violates_su3_deltoid
 
--- Theorem 3: Shattering the Two-Invariant Barrier (-70921/6912) to > -10.10 & Separation > +6.49
+-- Theorem 3: Breaking the Two-Invariant Barrier (-70921/6912) to > -10.10 & Separation > +6.49
 #print axioms Envelope8.cert_SU3_3inv_bound
 #print axioms Envelope8.cert_SU3_3inv_envelope
 #print axioms Envelope8.su3_4d_floor_breaks_u128
 #print axioms Envelope8.su3_4d_separation_gt_649
 #print axioms Envelope8.four_cell_su3_floor_breaks_u128
+#print axioms Envelope8.four_cell_su3_deltoid_nonneg
+#print axioms Envelope8.four_cell_su3_trace_lb
+#print axioms Envelope8.four_cell_su3_matrix_floor_breaks_u128
 
 -- Theorem 4: Sharp Three-Invariant Non-Abelian SU(2) Obstruction Witness
 #print axioms Envelope8.twistField_in_SU2
 #print axioms Envelope8.twistField_plaq_mean
+#print axioms Envelope8.twistField_hex_trace_all
+#print axioms Envelope8.twistField_hex_mean
 #print axioms Envelope8.pythagorean_triple_unit
 #print axioms Envelope8.pythagorean_witness_bounds
+#print axioms Envelope8.pythagorean_witness_matrix_bounds
 #print axioms Envelope8.exact_cubic_root_obstruction
+#print axioms Envelope8.exact_cubic_root_matrix_obstruction
