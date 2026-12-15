@@ -28,7 +28,7 @@ def test_theorem2_su3_deltoid_and_u128_violation() -> None:
     assert res["h2_u128"] == Fraction(5, 27)
 
 
-def test_theorem3_shatters_two_invariant_barrier() -> None:
+def test_theorem3_breaks_two_invariant_barrier() -> None:
     res = vzf.check_theorem3_barrier_break()
     assert res["n_squares"] == 166
     assert res["m_star"] == Fraction(3659, 7200)
@@ -43,4 +43,4 @@ def test_theorem4_three_invariant_su2_obstruction() -> None:
     assert res["CH"] > 0
     assert res["m_C"] > Fraction(1, 2)
     assert res["F4_rational_witness"] < Fraction(-100715, 10000)
-    assert res["F4_root_upper_bound"] < Fraction(-10072, 1000)
+    assert res["F4_root_upper_bound"] < Fraction(-10073, 1000)

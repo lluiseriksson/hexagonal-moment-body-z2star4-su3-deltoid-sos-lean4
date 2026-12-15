@@ -45,19 +45,19 @@
 \maketitle
 
 \begin{abstract}
-We solve two coupled structural problems in non-commutative real algebraic geometry and finite-lattice four-dimensional gauge theory, with every algebraic inequality, rational sum-of-squares (SOS) certificate, matrix witness, and case analysis machine-checked in Lean~4.36.0 (zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only) alongside a zero-float Python verification suite.
+We solve two coupled structural problems in non-commutative real algebraic geometry and finite-lattice four-dimensional gauge theory, with the finite-dimensional matrix theorems, exact rational sum-of-squares (SOS) certificates, matrix-level $\SU(3)$ spectral bridge, end-to-end 4-cell bound, and symbolic $\SU(2)$ obstruction witness machine-checked in Lean~4.36.0 (zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only; Table~\ref{tab:coverage} specifies the exact formalization boundary) alongside a zero-float Python verification suite.
 
-First, for any four self-adjoint unitary involutions $T_0,T_1,T_2,T_3$ ($T_\mu^* = T_\mu$, $T_\mu^2 = \Id$) in any tracial $C^*$-algebra $(\mathcal{A},\tau)$, we determine the exact joint range of the symmetrized quadratic and cubic tracial moments
-\[
-M_2(T) := \frac{1}{6}\sum_{0 \le i < j \le 3} \tau\bigl((T_i T_j)^2\bigr),
-\qquad
-M_3(T) := \frac{1}{4}\sum_{0 \le i < j < k \le 3} \tau\bigl((T_i T_j T_k)^2\bigr).
-\]
+First, for any four self-adjoint unitary involutions $T_0,T_1,T_2,T_3$ ($T_\mu^* = T_\mu$, $T_\mu^2 = \Id$) in any tracial $C^*$-algebra $(\mathcal{A},\tau)$, we determine the exact joint range of the $S_4$-symmetrized real quadratic and cubic tracial moments
+\begin{align*}
+M_2(T) &:= \frac{1}{6}\sum_{0 \le i < j \le 3} \tau\bigl((T_i T_j)^2\bigr), \\
+M_3(T) &:= \frac{1}{24}\sum_{\substack{i,j,k \in \{0,1,2,3\} \\ \text{distinct}}} \tau\bigl((T_i T_j T_k)^2\bigr)
+= \frac{1}{4}\sum_{0 \le i < j < k \le 3} \RePart\,\tau\bigl((T_i T_j T_k)^2\bigr).
+\end{align*}
 We prove that the joint moment body $\Mfour^{C^*}(\mathbb{Z}_2^{*4})$ equals identically the centrally symmetric rational hexagon
 \[
 \Hfour := \Bigl\{(x,y) \in \mathbb{R}^2 : |y| \le 1,\;\; |8x - 3y| \le \tfrac{17}{3},\;\; |11x - 3y| \le 8\Bigr\}
 \]
-with six extreme vertices $\pm(1,1)$, $\pm(\tfrac{7}{9}, \tfrac{5}{27})$, and $\pm(\tfrac{1}{3}, -1)$ realized explicitly in $M_1, M_2, M_4, M_8$, central symmetry implemented by the Clifford twist $T_\mu \mapsto \gamma_\mu \otimes T_\mu$, and exact facets certified by two rational non-commutative SOS decompositions in $\mathbb{R}[\mathbb{Z}_2^{*4}]$ (38 squares in $\mathrm{Full}\text{-}4$ and 99 squares in $\mathrm{Full}\text{-}5$, zero exact residual). As immediate consequences, we resolve Open Problem~2 of Eriksson (2026, \texttt{ARR-2026-6DN0P3P8QW8HK9N6}) by proving $\alpha_{\max}^{\Ugrp(\infty)} = \tfrac{16}{9}$ exactly, strictly improve the parabolic skew-hexagon envelope of Eriksson (2026, \texttt{ARR-2026-4PWK6H0XFB9BGSPA}) at every point of $(\tfrac{1}{3}, 1) \setminus \{\tfrac{7}{9}\}$, close $100\%$ of the rank-free two-invariant 4D $\SU(3)$ lattice floor gap to the sharp $\Ugrp(128)$ barrier $-\tfrac{70{,}921}{6{,}912} \approx -10.260561$, and lift $\Hfour$ to every dimension $D \ge 4$.
+with six extreme vertices $\pm(1,1)$, $\pm(\tfrac{7}{9}, \tfrac{5}{27})$, and $\pm(\tfrac{1}{3}, -1)$ realized explicitly in $M_1, M_2, M_4, M_8$, central symmetry implemented by the Clifford twist $T_\mu \mapsto \gamma_\mu \otimes T_\mu$, and exact facets certified by two rational non-commutative SOS decompositions in $\mathbb{R}[\mathbb{Z}_2^{*4}]$ (38 squares in $\mathrm{Full}\text{-}4$ and 99 squares in $\mathrm{Full}\text{-}5$, zero exact residual). As immediate consequences, we resolve Open Problem~2 of Eriksson (2026, \texttt{ARR-2026-6DN0P3P8QW8HK9N6}) by proving $\alpha_{\max}^{\Ugrp(\infty)} = \tfrac{16}{9}$ exactly, strictly improve the parabolic skew-hexagon envelope of Eriksson (2026, \texttt{ARR-2026-4PWK6H0XFB9BGSPA}) at every point of $(\tfrac{1}{3}, 1) \setminus \{\tfrac{7}{9}\}$, obtain exact closure of the rank-free two-invariant 4D $\SU(3)$ lattice floor gap right to the sharp $\Ugrp(128)$ barrier $-\tfrac{70{,}921}{6{,}912} \approx -10.260561$, and lift $\Hfour$ to every dimension $D \ge 4$.
 
 Second, we break this two-invariant $\Ugrp(128)$ barrier unconditionally for pure 4D lattice $\SU(3)$ gauge fields. For every $H \in \SU(3)$ with $h := \tfrac{1}{3}\RePart\Tr(H)$ and $h_2 := \tfrac{1}{3}\RePart\Tr(H^2)$, we establish the exact integer-weighted four-square spectral-deltoid identity $3(4 + 9h - h_2) = \sum_{r=1}^4 c_r S_r^2 \ge 0$ ($c_r \in \{3, 4, 9\}$) with complete equality characterization at $\omega^{\pm 1}\Id_3$ and the conjugacy class of $\mathrm{diag}(-1,-1,1)$, prove the matrix-level eigen-angle transfer directly for every $H \in \SU(3)$, and show that the $\Ugrp(128)$ barrier violates it by $-\tfrac{37}{54} < 0$. Injecting $B_H := 4 + 9 M_3 - M_3^{(2)} \ge 0$ and $C_H := 1 + 2 M_3 \ge 0$ into a 166-square exact rational $\mathrm{Full}\text{-}5 + \mathrm{Hex}6$ S-procedure certificate yields a self-contained four-regime proof of the unconditional 4D discrete lattice $\SU(3)$ floor
 \[
@@ -73,14 +73,15 @@ closing $69.7\%$ of the previous remaining gap to $-10$ and widening the uncondi
 
 \subsection{A Standalone Non-Commutative Moment Problem on \texorpdfstring{$\mathbb{Z}_2^{*4}$}{Z2*4}}
 
-Consider the free product group $\mathbb{Z}_2^{*4} = \langle t_0, t_1, t_2, t_3 \mid t_\mu^2 = 1 \rangle$ and its unitary representations in tracial $C^*$-algebras $(\mathcal{A}, \tau)$, that is, four self-adjoint unitary involutions $T_0, T_1, T_2, T_3 \in \mathcal{A}$ satisfying $T_\mu^* = T_\mu$ and $T_\mu^2 = \Id$, where $\tau : \mathcal{A} \to \mathbb{C}$ is a faithful or general tracial state ($\tau(\Id) = 1$, $\tau(X^* X) \ge 0$, $\tau(XY) = \tau(YX)$). The two lowest-degree $S_4$-symmetric nontrivial tracial moments of the quadruple $T = (T_0, T_1, T_2, T_3)$ are the normalized pairwise-square moment $M_2(T)$ and triple-square moment $M_3(T)$:
-\begin{equation}
+Consider the free product group $\mathbb{Z}_2^{*4} = \langle t_0, t_1, t_2, t_3 \mid t_\mu^2 = 1 \rangle$ and its unitary representations in tracial $C^*$-algebras $(\mathcal{A}, \tau)$, that is, four self-adjoint unitary involutions $T_0, T_1, T_2, T_3 \in \mathcal{A}$ satisfying $T_\mu^* = T_\mu$ and $T_\mu^2 = \Id$, where $\tau : \mathcal{A} \to \mathbb{C}$ is a faithful or general tracial state ($\tau(\Id) = 1$, $\tau(X^* X) \ge 0$, $\tau(XY) = \tau(YX)$). The two lowest-degree $S_4$-symmetrized nontrivial tracial moments of the quadruple $T = (T_0, T_1, T_2, T_3)$ are the normalized pairwise-square moment $M_2(T)$ and ordered triple-square moment $M_3(T)$:
+\begin{align}
 \label{eq:M2M3}
-M_2(T) := \frac{1}{6}\sum_{0 \le i < j \le 3} \tau\bigl((T_i T_j)^2\bigr),
-\qquad
-M_3(T) := \frac{1}{4}\sum_{0 \le i < j < k \le 3} \tau\bigl((T_i T_j T_k)^2\bigr).
-\end{equation}
-Since $(T_i T_j)^2$ and $(T_i T_j T_k)^2$ are unitary elements whose traces are real (because reversing the word equals taking its adjoint and preserves $\tau$), the pair $(M_2(T), M_3(T))$ lies in $[-1, 1]^2$.
+M_2(T) &:= \frac{1}{12}\sum_{i \ne j} \tau\bigl((T_i T_j)^2\bigr)
+= \frac{1}{6}\sum_{0 \le i < j \le 3} \tau\bigl((T_i T_j)^2\bigr), \nonumber \\
+M_3(T) &:= \frac{1}{24}\sum_{\substack{i,j,k \in \{0,1,2,3\} \\ \text{distinct}}} \tau\bigl((T_i T_j T_k)^2\bigr)
+= \frac{1}{4}\sum_{0 \le i < j < k \le 3} \RePart\,\tau\bigl((T_i T_j T_k)^2\bigr).
+\end{align}
+Each pairwise term $\tau((T_i T_j)^2)$ is individually real because $((T_i T_j)^2)^* = (T_j T_i)^2$ is a cyclic shift of $(T_i T_j)^2$, so $\overline{\tau((T_i T_j)^2)} = \tau((T_j T_i)^2) = \tau((T_i T_j)^2)$. By contrast, a single ordered triple trace $\tau((T_i T_j T_k)^2)$ can be genuinely complex (e.g.\ in $M_3(\mathbb{C})$), since its adjoint $((T_i T_j T_k)^2)^* = (T_k T_j T_i)^2$ reverses orientation; pairing each ordered triple $(i,j,k)$ with its reversal $(k,j,i)$ in the $S_4$-symmetrized sum cancels the imaginary parts and yields the real average $\tfrac{1}{4}\sum_{i<j<k}\RePart\tau((T_i T_j T_k)^2)$. Since every summand is unitary, $(M_2(T), M_3(T)) \in [-1, 1]^2$.
 
 Characterizing the exact convex body of low-degree tracial moments of finitely many involutions is a central problem in non-commutative real algebraic geometry, optimization over trace polynomials, free probability, and quantum correlation theory (cf.\ Helton \cite{Helton2002}, Helton--McCullough \cite{HM2004}, Burgdorf--Klep--Povh \cite{BurgdorfKlepPovh2016}, Klep--Magron--Vol\v{c}i\v{c} \cite{KMV2022}, Navascu\'es--Pironio--Ac\'in \cite{NPA2008}, and lattice gauge bootstrap methods \cite{AK2017,KZ2023}). For two involutions $\mathbb{Z}_2 * \mathbb{Z}_2$, every pair generates a dihedral algebra and $(T_0 T_1)^2$ can have arbitrary trace in $[-1, 1]$. For four involutions, however, the group $\mathbb{Z}_2^{*4}$ is non-amenable, and no elementary quadratic relation captures the sharp boundary of $\{(M_2(T), M_3(T))\}$.
 
@@ -89,10 +90,11 @@ Our first main theorem (Theorem~\ref{thm:hexagon}) gives the complete, exact ans
 \subsection{Connection to 4D Discrete Lattice Gauge Theory and the Two-Invariant Barrier}
 
 Via the covariant directional reflection embedding on the unit 4-hypercube $[0,1]^4$ introduced in Eriksson \cite{ErikssonP6,ErikssonP7}, every unitary lattice gauge field $U$ on $[0,1]^4$ with structure group $G \subseteq \Ugrp(N)$ defines four self-adjoint unitary involutions $T_\mu = \mathrm{covReflection}_4(U)_\mu \in M_{16N}(\mathbb{C})$ whose moments match the cell-averaged plaquette and skew-hexagon Wilson traces:
-\begin{equation}
+\begin{align}
 \label{eq:cell-bridge}
-M_2(T) = m_C(U), \qquad M_3(T) = h_C(U), \qquad M_3^{(2)}(T) := \frac{1}{4}\sum_{i<j<k}\tau\bigl((T_i T_j T_k)^4\bigr) = h_{2,C}(U),
-\end{equation}
+M_2(T) &= m_C(U), \qquad M_3(T) = h_C(U), \nonumber \\
+M_3^{(2)}(T) &:= \frac{1}{24}\sum_{\substack{i,j,k \\ \text{distinct}}}\tau\bigl((T_i T_j T_k)^4\bigr) = \frac{1}{4}\sum_{i<j<k}\RePart\,\tau\bigl((T_i T_j T_k)^4\bigr) = h_{2,C}(U),
+\end{align}
 with normalized cell Wilson actions $\Sfbar(C) := 6(1 - m_C)$ and $\Shbar(C) := 4(1 - h_C)$. Following \cite{ErikssonP5,ErikssonP6,ErikssonP7}, on any periodic hypercubic 4-torus $\Lambda = (\mathbb{Z}/L)^4$ ($L \ge 7$), the global 4D cubic-plaquette minus skew-hexagon action functional $\Delta_4(\mathcal{U})$ decomposes over the $|\Lambda|$ translated unit 4-cells $C \in \Lambda$ as
 \begin{equation}
 \label{eq:delta4}
@@ -116,7 +118,7 @@ This proved that \emph{no rank-free inequality depending solely on $(m_C, h_C)$ 
 This paper simultaneously closes the entire two-invariant theory and breaks through the $-\tfrac{70{,}921}{6{,}912}$ barrier for $\SU(3)$ using higher-power spectral geometry:
 
 \begin{enumerate}
-\item \textbf{Theorem~\ref{thm:hexagon} (The Hexagon Theorem for $\mathbb{Z}_2^{*4}$).} $\Mfour^{C^*}(\mathbb{Z}_2^{*4}) = \Hfour$ identically (and $\overline{\Mfour^{\mathrm{mat}}(\mathbb{Z}_2^{*4})} = \Hfour$ for normalized matrix traces). Corollaries resolve Open Problem~2 of \cite{ErikssonP7} ($\alpha_{\max}^{\Ugrp(\infty)} = \tfrac{16}{9}$ exactly), strictly beat Paper~\#6's parabola on $(\tfrac{1}{3}, 1) \setminus \{\tfrac{7}{9}\}$, close $100\%$ of the rank-free two-invariant 4D $\SU(3)$ gap right to $-\tfrac{70{,}921}{6{,}912}$, and lift $\Hfour$ to every $D \ge 4$.
+\item \textbf{Theorem~\ref{thm:hexagon} (The Hexagon Theorem for $\mathbb{Z}_2^{*4}$).} $\Mfour^{C^*}(\mathbb{Z}_2^{*4}) = \Hfour$ identically (and $\overline{\Mfour^{\mathrm{mat}}(\mathbb{Z}_2^{*4})} = \Hfour$ for normalized matrix traces). Corollaries resolve Open Problem~2 of \cite{ErikssonP7} ($\alpha_{\max}^{\Ugrp(\infty)} = \tfrac{16}{9}$ exactly), strictly beat Paper~\#6's parabola on $(\tfrac{1}{3}, 1) \setminus \{\tfrac{7}{9}\}$, establish exact closure of the rank-free two-invariant 4D $\SU(3)$ gap right to $-\tfrac{70{,}921}{6{,}912}$, and lift $\Hfour$ to every $D \ge 4$.
 \item \textbf{Theorem~\ref{thm:deltoid} (Exact $\SU(3)$ Spectral-Deltoid Identity).} Every $H \in \SU(3)$ satisfies $4 + 9h(H) - h_2(H) \ge 0$, proved via a matrix-level eigen-angle reduction and an exact sum of four integer-weighted squares in half-angle coordinates with complete \emph{if and only if} equality characterization at $\omega^{\pm 1}\Id_3$ and $\mathrm{diag}(-1,-1,1)$. By contrast, the $\Ugrp(128)$ barrier witness has $h_2 = \tfrac{5}{27}$ and violates the deltoid inequality by $B_H(U^{(128)}) = -\tfrac{37}{54} < 0$.
 \item \textbf{Theorem~\ref{thm:barrier-break} (Breaking the Two-Invariant Barrier to $> -10.10$).} Combining $B_H \ge 0$ and $C_H := 1 + 2 M_3 \ge 0$ in a 166-square exact rational $\mathrm{Full}\text{-}5 + \mathrm{Hex}6$ S-procedure certificate with Theorem~\ref{thm:hexagon} gives a completely self-contained four-regime proof of
 \[
@@ -197,7 +199,7 @@ Using exact rational stabilizer irrep block-diagonalization, sparse pivot-column
 \frac{17}{3} - 8 M_2(T) + 3 M_3(T) = \frac{1}{24}\sum_{\sigma \in S_4}\sum_{r=1}^{99} \tilde{w}_r\,\tau\bigl(\tilde{p}_r(T \circ \sigma)^* \tilde{p}_r(T \circ \sigma)\bigr) \ge 0.
 \]
 \end{itemize}
-Because $\tau(X^* X) \ge 0$ holds in every tracial $C^*$-algebra $(\mathcal{A}, \tau)$, both inequalities hold unconditionally for all tracial $C^*$-algebras. Applying Step~1 to $T^{\mathrm{tw}}$ immediately yields the antipodal facets $8 + 11 M_2(T) - 3 M_3(T) \ge 0$ and $\tfrac{17}{3} + 8 M_2(T) - 3 M_3(T) \ge 0$. Finally, for every unitary $W = (T_i T_j T_k)^2$, $\tau((\Id \pm W)^*(\Id \pm W)) = 2(1 \pm \tau(W)) \ge 0$ gives $|M_3(T)| \le 1$, completing (a).
+Because $\tau(X^* X) = \RePart\,\tau(X^* X) \ge 0$ holds in every tracial $C^*$-algebra $(\mathcal{A}, \tau)$ and $\RePart\,\tau$ is invariant under both cyclic shifts and word reversal ($\RePart\,\tau(W^{\mathrm{rev}}) = \RePart\,\tau(W^*) = \RePart\,\tau(W)$), both inequalities hold unconditionally for all tracial $C^*$-algebras. Applying Step~1 to $T^{\mathrm{tw}}$ immediately yields the antipodal facets $8 + 11 M_2(T) - 3 M_3(T) \ge 0$ and $\tfrac{17}{3} + 8 M_2(T) - 3 M_3(T) \ge 0$. Finally, for every unitary $W = (T_i T_j T_k)^2$, $\tau((\Id \pm W)^*(\Id \pm W)) = 2(1 \pm \RePart\,\tau(W)) \ge 0$ gives $|M_3(T)| \le 1$, completing (a).
 
 \emph{Step 3 (Realization of all six vertices and convexity).} Define three base matrix families:
 \begin{enumerate}
@@ -209,7 +211,7 @@ Applying the Clifford twist of Step~1 produces the remaining three vertices $-V_
 \end{proof}
 
 \begin{remark}[Lean~4 Coverage of Theorem~\ref{thm:hexagon}]
-{\sloppy In \texttt{Envelope8/HexagonCerts.lean}, the five declarations \texttt{cert\_H4\_edge3\_bound}, \texttt{cert\_H4\_edge2\_bound}, \texttt{hexagon\_forward\_inclusion}, \texttt{hexagon\_six\_vertices\_realized}, and \texttt{inv\_rational\_convex\_comb} formalize the complete finite-dimensional matrix proof with zero \texttt{sorry} and zero \texttt{native\_decide}. The extension of positivity $\tau(X^* X) \ge 0$ from $(M_N(\mathbb{C}), \trbar_N)$ to general tracial $C^*$-algebras $(\mathcal{A}, \tau)$ uses the identical verified trace-polynomial identity modulo cyclic and reversal equivalence in $\mathbb{R}[\mathbb{Z}_2^{*4}]$.\par}
+{\sloppy In \texttt{Envelope8/HexagonCerts.lean}, the five declarations \texttt{cert\_H4\_edge3\_bound}, \texttt{cert\_H4\_edge2\_bound}, \texttt{hexagon\_forward\_inclusion}, \texttt{hexagon\_six\_vertices\_realized}, and \texttt{inv\_rational\_convex\_comb} formalize the complete finite-dimensional matrix proof with zero \texttt{sorry} and zero \texttt{native\_decide}. The extension of positivity $\RePart\,\tau(X^* X) = \tau(X^* X) \ge 0$ from $(M_N(\mathbb{C}), \trbar_N)$ to general tracial $C^*$-algebras $(\mathcal{A}, \tau)$ uses the identical verified trace-polynomial identity via cyclic invariance of $\tau$ and reversal invariance of $\RePart\,\tau$ in $\mathbb{R}[\mathbb{Z}_2^{*4}]$.\par}
 \end{remark}
 
 Theorem~\ref{thm:hexagon} immediately resolves four open questions and sharpens every prior rank-free envelope:
@@ -222,7 +224,7 @@ Let $\Sfbar(T) := 6(1 - M_2(T))$ and $\Shbar(T) := 4(1 - M_3(T))$. For every qua
 \qquad\Longleftrightarrow\qquad
 8\Bigl(\Shbar(T) - \frac{16}{9}\Sfbar(T)\Bigr) \le \frac{64}{9},
 \]
-with simultaneous equality at both the Tur\'an vertex $+V_{\mathrm{Tur}} = (\tfrac{1}{3}, -1)$ and the tetrahedral vertex $+V_{\mathrm{tet}} = (\tfrac{7}{9}, \tfrac{5}{27})$. Conversely, for every $\alpha > \tfrac{16}{9}$, the tetrahedral vertex $+V_{\mathrm{tet}}$ strictly violates the Tur\'an ceiling $\Shbar - \alpha \Sfbar \le 8 - 4\alpha$. Thus $\alpha_{\max}^{\Ugrp(\infty)} = \tfrac{16}{9}$ exactly.
+with simultaneous equality at both the Tur\'an vertex $+V_{\mathrm{Tur}} = (\tfrac{1}{3}, -1)$ and the tetrahedral vertex $+V_{\mathrm{tet}} = (\tfrac{7}{9}, \tfrac{5}{27})$. Conversely, for every $\alpha > \tfrac{16}{9}$, the tetrahedral vertex $+V_{\mathrm{tet}}$ (realized both as an involution quadruple in $M_8(\mathbb{C})$ and as the 4-cell $\SU(2)$ lattice gauge configuration $U^{\mathrm{tet}}$ of \cite{ErikssonP7}) strictly violates the Tur\'an ceiling $\Shbar - \alpha \Sfbar \le 8 - 4\alpha$. Thus $\alpha_{\max}^{\Ugrp(\infty)} = \tfrac{16}{9}$ exactly over both tracial $C^*$-algebras and unitary 4-cell gauge fields.
 \end{corollary}
 
 \begin{corollary}[Strict Improvement over the Paper~\#6 Parabola on $(\tfrac{1}{3}, 1) \setminus \{\tfrac{7}{9}\}$]
@@ -234,7 +236,7 @@ For every $m \in (\tfrac{1}{3}, 1) \setminus \{\tfrac{7}{9}\}$, the two-piece li
 with exact gap $6(m - \tfrac{1}{3})(\tfrac{7}{9} - m) > 0$ on $(\tfrac{1}{3}, \tfrac{7}{9})$ and $6(m - \tfrac{7}{9})(1 - m) > 0$ on $(\tfrac{7}{9}, 1)$.
 \end{corollary}
 
-\begin{corollary}[100\% Closure of the Rank-Free Two-Invariant 4D $\SU(3)$ Floor Gap]
+\begin{corollary}[Exact Closure of the Rank-Free Two-Invariant 4D $\SU(3)$ Floor Gap]
 \label{cor:two-inv-closure}
 For every $(m, h) \in \Hfour$ with $h \ge -\tfrac{1}{2}$,
 \[
@@ -245,11 +247,11 @@ with equality attained uniquely on $\Hfour \cap \{h \ge -\tfrac{1}{2}\}$ at $(m,
 
 \begin{corollary}[Exact Lift to All Dimensions $D \ge 4$]
 \label{cor:all-D}
-For any $D \ge 4$ self-adjoint unitary involutions $T_0, \dots, T_{D-1}$ in a tracial $C^*$-algebra $(\mathcal{A}, \tau)$, define the $D$-dimensional averaged moments
+For any $D \ge 4$ self-adjoint unitary involutions $T_0, \dots, T_{D-1}$ in a tracial $C^*$-algebra $(\mathcal{A}, \tau)$, define the $D$-dimensional averaged real moments
 \[
 M_2^{(D)}(T) := \binom{D}{2}^{-1}\sum_{0 \le i < j < D}\tau\bigl((T_i T_j)^2\bigr),
 \qquad
-M_3^{(D)}(T) := \binom{D}{3}^{-1}\sum_{0 \le i < j < k < D}\tau\bigl((T_i T_j T_k)^2\bigr).
+M_3^{(D)}(T) := \binom{D}{3}^{-1}\sum_{0 \le i < j < k < D}\RePart\,\tau\bigl((T_i T_j T_k)^2\bigr).
 \]
 Then $(M_2^{(D)}(T), M_3^{(D)}(T))$ equals the uniform average of $(M_2(T|_S), M_3(T|_S))$ over all $\binom{D}{4}$ four-element subsets $S \subset \{0,\dots,D-1\}$, and therefore $(M_2^{(D)}(T), M_3^{(D)}(T)) \in \Hfour$ for every $D \ge 4$.
 \end{corollary}
@@ -283,14 +285,14 @@ B_H\bigl(U^{(128)}\bigr) = 4 + 9\Bigl(-\frac{1}{2}\Bigr) - \frac{5}{27} = -\frac
 Using $\cos\theta_1 = a^2 - b^2$, $\cos\theta_2 = p^2 - q^2$, $\cos(\theta_1 + \theta_2) = (a^2 - b^2)(p^2 - q^2) - 4abpq$, and $\cos(2\phi) = 2\cos^2\phi - 1$, substituting $b^2 = 1 - a^2$ and $q^2 = 1 - p^2$ reduces both sides of~\eqref{eq:deltoid-4sq} to identical polynomials in $(a, p, bq)$. Nonnegativity (a) is immediate.
 
 For (b), $3(4 + 9h - h_2) = 0$ holds iff all four squares on the right of~\eqref{eq:deltoid-4sq} vanish.
-\emph{Case 1: $aq - bp = 0$.} Then $a^2 = p^2$, $b^2 = q^2$, and $abpq = a^2 b^2$. If $3ap - bq = 0$, the Lagrange identity $(ap + bq)^2 + (aq - bp)^2 = 1$ gives $16(ap)^2 = 1$, hence $a^2 = p^2 = \tfrac{1}{4}$, $b^2 = q^2 = \tfrac{3}{4}$, and $c_1 = c_2 = c_3 = -\tfrac{1}{2}$ (center elements $\omega^{\pm 1}\Id_3$). If instead $3ap - bq \ne 0$, the first square forces $ap = 0$, hence $a = p = 0$, $b^2 = q^2 = 1$, and $(c_1, c_2, c_3) = (-1, -1, 1)$.
-\emph{Case 2: $aq - bp \ne 0$.} The third and fourth squares force both $2ap - bq = 0$ and $ap - bq = 0$, so $ap = bq = 0$. Either $a = q = 0$ (giving $(c_1, c_2, c_3) = (-1, 1, -1)$) or $b = p = 0$ (giving $(c_1, c_2, c_3) = (1, -1, -1)$).
+\emph{Case 1: $aq - bp = 0$.} Then $a^2 = p^2$, $b^2 = q^2$, and $abpq = a^2 b^2$. If $3ap - bq = 0$, the Lagrange identity $(ap + bq)^2 + (aq - bp)^2 = 1$ gives $16(ap)^2 = 1$, hence $a^2 = p^2 = \tfrac{1}{4}$, $b^2 = q^2 = \tfrac{3}{4}$, and $c_1 = c_2 = c_3 = -\tfrac{1}{2}$. Thus $\theta_1, \theta_2 \equiv \pm\tfrac{2\pi}{3} \pmod{2\pi}$; opposite signs would force $\cos(\theta_1+\theta_2) = 1 \ne -\tfrac{1}{2}$, so $\theta_1 \equiv \theta_2 \equiv \pm\tfrac{2\pi}{3}$ and all three eigenvalues of $H$ equal $\omega^{\pm 1}$; since $H$ is unitary (hence normal and unitarily diagonalizable), $H = \omega^{\pm 1}\Id_3$. If instead $3ap - bq \ne 0$, the first square forces $ap = 0$, hence $a = p = 0$, $b^2 = q^2 = 1$, and $(c_1, c_2, c_3) = (-1, -1, 1)$.
+\emph{Case 2: $aq - bp \ne 0$.} The third and fourth squares force both $2ap - bq = 0$ and $ap - bq = 0$, so $ap = bq = 0$. Either $a = q = 0$ (giving $(c_1, c_2, c_3) = (-1, 1, -1)$) or $b = p = 0$ (giving $(c_1, c_2, c_3) = (1, -1, -1)$). In all three $(-1, -1, 1)$ permutations, the eigenvalues of $H$ are $(-1, -1, 1)$, so unitary diagonalization (adjusting column phases to determinant~$1$) conjugates $H$ in $\SU(3)$ to $\mathrm{diag}(-1,-1,1)$.
 
 For (c), every skew-hexagon holonomy $H^{\mathrm{tet}} \in \SU(2)$ of $U^{\mathrm{tet}}$ has $\tfrac{1}{2}\Tr(H^{\mathrm{tet}}) = \tfrac{5}{27}$, so by the $\SU(2)$ Cayley-Hamilton identity $\trbar_2((H^{\mathrm{tet}})^2) = 2(\tfrac{5}{27})^2 - 1 = -\tfrac{679}{729}$, while every skew-hexagon of $U^{\mathrm{Tur}}$ is $-1$ with square $+1$. Averaging with weights $\tfrac{54}{128}$ and $\tfrac{74}{128}$ yields $h_2(U^{(128)}) = \tfrac{54(-679/729) + 74(1)}{128} = \tfrac{5}{27}$ and $B_H(U^{(128)}) = -\tfrac{37}{54} < 0$.
 \end{proof}
 
 \begin{remark}[Geometric Meaning on the $\SU(3)$ Deltoid]
-The image of $\SU(3)$ under $\chi(H) = \tfrac{1}{3}\Tr(H) \in \mathbb{C}$ is Steiner's three-cusped hypocycloid (deltoid). For any $H \in \SU(3)$, $\tfrac{1}{3}\Tr(H^2) = 3\chi(H)^2 - 2\overline{\chi(H)}$, so $h_2 = 3(x^2 - y^2) - 2x$ where $x + iy = \chi(H)$ ($x = h$). Eliminating $y^2$ along the two linear boundary arcs joining $\chi(\omega^{\pm 1}\Id_3) = -\tfrac{1}{2} \pm i\tfrac{\sqrt{3}}{2}$ to $\chi(\mathrm{diag}(-1,-1,1)) = -\tfrac{1}{3}$ yields the exact supporting line $h_2 \le 4 + 9h$, which is the unique sharpest affine upper bound on $h_2$ in terms of $h$ on $\SU(3)$ passing through the two extremal points $(h, h_2) = (-\tfrac{1}{2}, -\tfrac{1}{2})$ and $(-\tfrac{1}{3}, 1)$.
+The image of $\SU(3)$ under $\chi(H) = \tfrac{1}{3}\Tr(H) \in \mathbb{C}$ is Steiner's three-cusped hypocycloid (deltoid). For any $H \in \SU(3)$, $\tfrac{1}{3}\Tr(H^2) = 3\chi(H)^2 - 2\overline{\chi(H)}$, so $h_2 = 3(x^2 - y^2) - 2x$ where $x + iy = \chi(H)$ ($x = h$). On $x \in [-\tfrac{1}{3}, 1]$, $h_2 \le 3x^2 - 2x$ already yields $4 + 9x - h_2 \ge 4 + 11x - 3x^2 = (3x + 1)(4 - x) \ge 0$, while on $[-\tfrac{1}{2}, -\tfrac{1}{3}]$ eliminating $y^2$ along the two curved hypocycloid boundary arcs joining $\chi(\omega^{\pm 1}\Id_3) = -\tfrac{1}{2} \pm i\tfrac{\sqrt{3}}{2}$ to $\chi(\mathrm{diag}(-1,-1,1)) = -\tfrac{1}{3}$ yields the exact supporting line $h_2 \le 4 + 9h$, the unique sharpest affine upper bound on $h_2$ in terms of $h$ on $\SU(3)$ passing through $(h, h_2) = (-\tfrac{1}{2}, -\tfrac{1}{2})$ and $(-\tfrac{1}{3}, 1)$.
 \end{remark}
 
 \section{Theorem 3: Breaking the Two-Invariant 4D \texorpdfstring{$\SU(3)$}{SU(3)} Floor Barrier}
@@ -413,7 +415,7 @@ Evaluating the exact rational polynomials at $s = \tfrac{9{,}100}{33{,}749}$ yie
 \begin{remark}[Exact Three-Invariant Bracket and Embedding in $\SU(3)$]
 Because $U^{\mathrm{twist}}(c_*, s_*)$ is an $\SU(2)$ configuration (not an $\SU(3)$ configuration with $h = -\tfrac{1}{2}$, since embedding $\SU(2) \hookrightarrow \SU(3)$ via $M \mapsto M \oplus (1)$ changes the normalized trace to $\tfrac{2h+1}{3} = 0$, not $-\tfrac{1}{2}$), Theorem~\ref{thm:obstruction} does \emph{not} refute the conjecture that the true 4D $\SU(3)$ floor equals $-10$. Instead, it proves a rigorous structural barrier for \emph{rank-free three-invariant hierarchies}: any inequality depending solely on $(M_2, M_3, M_3^{(2)})$ plus $B_H \ge 0$ and $C_H \ge 0$ cannot surpass $-10.073$. Together, Theorems~\ref{thm:barrier-break} and~\ref{thm:obstruction} pin down the exact theoretical three-invariant $(M_2, M_3, M_3^{(2)})$ limit to within $0.027$:
 \[
--10.099954 < L_{\text{3-inv}}^{\mathrm{opt}} < -10.073.
+-10.099954 < -\frac{235{,}611{,}720{,}179}{23{,}328{,}000{,}000} \le L_{\text{3-inv}}^{\mathrm{opt}} < -10.073.
 \]
 Pushing further toward $-10$ for pure 4D $\SU(3)$ will require genuine rank-3 invariants beyond $(M_2, M_3, M_3^{(2)})$, such as cubic Cayley-Hamilton identities on plaquettes or non-abelian $\SU(3)$ determinant constraints.
 \end{remark}
@@ -471,9 +473,9 @@ Table~\ref{tab:coverage} maps every headline claim of this paper to its exact Le
 Result & Lean~4.36.0 Identifier(s) & Module & Scope \& Transitive Dependencies \\
 \midrule
 B1: 5-block engine and reflection bridge & \texttt{full5\_hex6\_cert\_sound\_perBlockZ}, \texttt{cliffordTwist\_M2}, \texttt{cliffordTwist\_M3}, \texttt{covReflection4\_hex\_block\_diag} & \texttt{Word5Algebra}, \texttt{BlockData} & Finite-dim $M_\iota(\mathbb{C})$; 6,294 exact trace witnesses via kernel \texttt{decide}. \\
-B2: Theorem~\ref{thm:hexagon} ($\Hfour$ facets, 6 vertices, convexity) & \texttt{cert\_H4\_edge3\_bound}, \texttt{cert\_H4\_edge2\_bound}, \texttt{hexagon\_forward\_inclusion}, \texttt{hexagon\_six\_vertices\_realized}, \texttt{inv\_rational\_convex\_comb} & \texttt{HexagonCerts} & Finite-dim matrices in Lean; tracial $C^*$-algebra extension via identical trace-polynomial identity and $\mathcal{A}_{25}$. \\
-B3: Corollaries~\ref{cor:alpha-max}--\ref{cor:all-D} & \texttt{alpha\_max\_u\_infty\_eq\_16\_9}, \texttt{hexagon\_strictly\_improves\_}\allowbreak\texttt{paper6\_parabola}, \texttt{two\_inv\_4d\_su3\_exact\_closure}, \texttt{hexagon\_convex\_avg} & \texttt{HexagonCerts} & Exact $\alpha_{\max}^{\Ugrp(\infty)} = 16/9$, exact 2-inv $\SU(3)$ floor $-70921/6912$ (uniqueness from strict monotonicity/concavity), all $D \ge 4$. \\
-B4: Theorem~\ref{thm:deltoid} ($\SU(3)$ deltoid and $\Ugrp(128)$ refutation) & \texttt{su3\_deltoid\_four\_squares}, \texttt{su3\_deltoid\_eq\_iff}, \texttt{su3\_matrix\_eigen\_angles}, \texttt{su3\_matrix\_deltoid\_nonneg}, \texttt{su3\_matrix\_trace\_lb}, \texttt{u128\_violates\_su3\_deltoid} & \texttt{SU3Deltoid} & Matrix-level proof for every $H \in \SU(3)$ (zero eigenvalue assumptions); exact rational check $B_H(\Ugrp(128)) = -37/54$ on $(h_{\mathrm{tet}}, h_{2,\mathrm{tet}})$ from \cite{ErikssonP7}. \\
+B2: Theorem~\ref{thm:hexagon} ($\Hfour$ facets, 6 vertices, convexity) & \texttt{cert\_H4\_edge3\_bound}, \texttt{cert\_H4\_edge2\_bound}, \texttt{hexagon\_forward\_inclusion}, \texttt{hexagon\_six\_vertices\_realized}, \texttt{inv\_rational\_convex\_comb} & \texttt{HexagonCerts} & Finite-dim matrices in Lean; tracial $C^*$-algebra extension via $\RePart\,\tau$ cyclic/reversal trace-polynomial identity and $\mathcal{A}_{25}$ (proved in text). \\
+B3: Corollaries~\ref{cor:alpha-max}--\ref{cor:all-D} & \texttt{alpha\_max\_u\_infty\_eq\_16\_9}, \texttt{hexagon\_strictly\_improves\_}\allowbreak\texttt{paper6\_parabola}, \texttt{two\_inv\_4d\_su3\_exact\_closure}, \texttt{hexagon\_convex\_avg} & \texttt{HexagonCerts} & Inequality $\ge -70921/6912$, $\alpha_{\max}=16/9$, and all $D \ge 4$ in Lean; Cor.~\ref{cor:two-inv-closure} uniqueness/attainment and gauge-field realization $U^{\mathrm{tet}}$ \cite{ErikssonP7} proved in text. \\
+B4: Theorem~\ref{thm:deltoid} ($\SU(3)$ deltoid and $\Ugrp(128)$ refutation) & \texttt{su3\_deltoid\_four\_squares}, \texttt{su3\_deltoid\_eq\_iff}, \texttt{su3\_matrix\_eigen\_angles}, \texttt{su3\_matrix\_deltoid\_nonneg}, \texttt{su3\_matrix\_trace\_lb}, \texttt{u128\_violates\_su3\_deltoid} & \texttt{SU3Deltoid} & Matrix-level inequalities for all $H \in \SU(3)$ and half-angle/cosine \texttt{iff} in Lean; matrix diagonalization for T2(b) equality and $(h_{\mathrm{tet}}, h_{2,\mathrm{tet}})$ from \cite{ErikssonP7} in text. \\
 B5: Theorem~\ref{thm:barrier-break} (4D $\SU(3)$ $> -10.10$, sep $> +6.49$) & \texttt{cert\_SU3\_3inv\_bound}, \texttt{su3\_4d\_floor\_breaks\_u128}, \texttt{su3\_4d\_separation\_gt\_649}, \texttt{four\_cell\_su3\_deltoid\_nonneg}, \texttt{four\_cell\_su3\_matrix\_}\allowbreak\texttt{floor\_breaks\_u128} & \texttt{SU3BarrierBreak}, \texttt{SU3EndToEnd} & End-to-end 4-cell proof directly from $U_{v,\mu} \in \SU(3)$ (zero external $B_H, C_H$ hypotheses); torus decomposition $P_*(C) \ge 0$ imported from \cite{ErikssonP6,ErikssonP7}. \\
 B6: Theorem~\ref{thm:obstruction} (3-inv $\SU(2)$ obstruction) & \texttt{twistField\_in\_SU2}, \texttt{twistField\_plaq\_mean}, \texttt{twistField\_hex\_trace\_all}, \texttt{twistField\_hex\_mean}, \texttt{pythagorean\_witness\_}\allowbreak\texttt{matrix\_bounds}, \texttt{exact\_cubic\_root\_}\allowbreak\texttt{matrix\_obstruction} & \texttt{ThreeInv\-Obstruction} & Complete symbolic matrix-level proof in Lean across all 24 plaquettes and all 32 skew-hexagons of $[0,1]^4$; $\mathbb{Q}[i]$ witness and IVT root $F_4 < -10.073$. \\
 \bottomrule
@@ -504,7 +506,8 @@ File Path & SHA-256 Digest \\
 \midrule
 \texttt{src/certs\_p8.py} & \texttt{161117e2de2b98bd62b68051a8563528bd6b0c0a8013d7a20237827aa6316c52} \\
 \texttt{src/verify\_zero\_float.py} & \texttt{e1388d8a5f89c824d66e0e537fd5f138c6215e22efddb83e6485b7e052566b84} \\
-\texttt{tests/test\_verify\_zero\_float.py} & \texttt{89c2629f8df19c09fd14b067336951cb47a9d72d8b5bb17d554093de39e1550a} \\
+\texttt{tests/test\_verify\_zero\_float.py} & \texttt{d68571d437f610e4fb20b5b959ed7a67d3abf9733c836191954be8ffd5a9ee7a} \\
+\texttt{lean/Envelope8.lean} & \texttt{53aa56ef1b9c63b8e7fbf875a819a1a5e7a552a879b503ea0aa4a5300835c12a} \\
 \texttt{lean/Envelope8/Word5Algebra.lean} & \texttt{86d2c05a4f3ccfb497b86e5738ba83703113aead86723ada4013a5ddda9e3d98} \\
 \texttt{lean/Envelope8/BlockData.lean} & \texttt{f260321fb438f9be95dccd1d7f217b7fe048c94729946e04e320c52992854bb6} \\
 \texttt{lean/Envelope8/HexagonCerts.lean} & \texttt{555938aa98295af0557cd6bae65bc2a540d00369d3fa34a90c602d304f53c5b0} \\
@@ -513,6 +516,10 @@ File Path & SHA-256 Digest \\
 \texttt{lean/Envelope8/SU3EndToEnd.lean} & \texttt{92eebd0125c8e0601b03c1e58b99095a9446c7a181130aa657b9d36f7ca64d7d} \\
 \texttt{lean/Envelope8/ThreeInvObstruction.lean} & \texttt{331db920c5fd57da945bd4093d3360160036b9c7014e782b42245e15e4718362} \\
 \texttt{lean/Audit.lean} & \texttt{095c9efb5ec153473c26d4e310da9150beb095de96075deb8091bb1ec12a2c60} \\
+\texttt{lean/lakefile.toml} & \texttt{d7213ebdfdb48755653482bbdcf2361b1384e4dcc2933dd105ddd1bb5834fd7e} \\
+\texttt{lean/lean-toolchain} & \texttt{582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a} \\
+\texttt{lean/lake-manifest.json} & \texttt{c753d06c976682115035d9b91a117b59a1ce795d81ed78351a90ca39cecd1e30} \\
+\texttt{lean/run\_lean\_checks.sh} & \texttt{92675caa6ca568d0a4fa303bbce4e7c2833aa2fff6fdb4f9ab8f7b382b8257b2} \\
 \bottomrule
 \end{tabular}
 \end{table}
